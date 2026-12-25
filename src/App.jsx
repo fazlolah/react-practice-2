@@ -6,6 +6,7 @@ import ImageGallery from './components/imageGallery';
 const API_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
 const QUERY = "cats";
 
+
 function App() {
 	const [users, setUsers] = useState([]);
 
@@ -50,7 +51,7 @@ function App() {
 			}
 		);
 
-		if (response.ok){
+		if (response.ok) {
 			const data = await response.json();
 			setImages(prev => [...prev, ...data.results]);
 		}
@@ -65,7 +66,6 @@ function App() {
 
 	useEffect(() => {
 		fetchImages(1);
-		console.log(API_KEY)
 	}, []);
 
 	return (
@@ -110,7 +110,7 @@ function App() {
 								<input type="text" value={name} onChange={(e) => { setName(e.target.value) }} placeholder="Name" className="input" />
 								<input type="text" value={email} onChange={(e) => { setEmail(e.target.value) }} placeholder="Email" className="input" />
 								{/* if there is a button in form, it will close the modal */}
-								<button className="btn" onClick={() => { addUser() }}>Add</button>
+								<button className="btn" onClick={addUser}>Add</button>
 							</form>
 						</div>
 					</div>
